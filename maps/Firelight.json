@@ -1,0 +1,18 @@
+{
+    "id": "map3",
+    "title": "Firelight",
+    "artist": "Miyu",
+    "difficulty": "Hard",
+    "audio": null,
+    "approachTime": 500,
+    "objects": [
+      { "t": 1000, "x": 0.2, "type": "fruit" },
+      { "t": 1300, "x": 0.4, "type": "fruit" },
+      { "t": 1600, "x": 0.6, "type": "fruit" },
+      { "t": 2200, "x": 0.8, "type": "fruit" },
+      { "t": 2600, "x": 0.6, "type": "fruit" },
+      { "t": 3000, "x": 0.4, "type": "fruit" },
+      { "t": 3300, "x": 0.1, "type": "fruit" }
+    ]
+  }
+  

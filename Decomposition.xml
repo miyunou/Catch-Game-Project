@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<decomposition_structure>
+  <application name="Catch Game Application" type="web-application">
+    
+    <!-- Backend Layer -->
+    <component name="Backend Server" type="server" language="Python">
+      <file name="backend.py" type="main-server">
+        <module name="Flask Application">
+          <function name="index()" route="/" description="Serves main HTML page"/>
+          <function name="static_files()" route="/static/&lt;path&gt;" description="Serves static assets (CSS, JS)"/>
+          <function name="get_map()" route="/api/map/&lt;map_id&gt;" description="Returns single map JSON by ID"/>
+          <function name="list_maps()" route="/api/maps" description="Returns list of all available maps with metadata"/>
+        </module>
+        <module name="Configuration">
+          <element name="BASE_DIR" type="directory-path"/>
+          <element name="MAPS_DIR" type="directory-path"/>
+          <element name="Static Folder" type="configuration"/>
+          <element name="Template Folder" type="configuration"/>
+        </module>
+      </file>
+      <file name="requirements.txt" type="dependencies">
+        <dependency name="flask" version=">=3.0.0"/>
+      </file>
+    </component>
+
+    <!-- Frontend Layer -->
+    <component name="Frontend Client" type="client" language="HTML/CSS/JavaScript">
+      
+      <!-- HTML Structure -->
+      <component name="HTML Structure" type="markup">
+        <file name="index.html">
+          <element name="Document Structure">
+            <subelement name="Head Section">
+              <item name="Meta Tags"/>
+              <item name="Title"/>
+              <item name="CSS Link"/>
+            </subelement>
+            <subelement name="Body Section">
+              <item name="Wrapper Container">
+                <subitem name="Title (h1)"/>
+                <subitem name="Menu Screen">
+                  <detail name="Map List Container"/>
+                  <detail name="Play Button"/>
+                </subitem>
+                <subitem name="Game Screen">
+                  <detail name="Top Bar (Score, Combo, Misses)"/>
+                  <detail name="Game Canvas"/>
+                  <detail name="Bottom Bar (Controls)"/>
+                </subitem>
+                <subitem name="Results Screen">
+                  <detail name="Grade Display"/>
+                  <detail name="Statistics Panel"/>
+                  <detail name="Action Buttons"/>
+                </subitem>
+              </item>
+            </subelement>
+          </element>
+        </file>
+      </component>
+
+      <!-- CSS Styling -->
+      <component name="CSS Styling" type="stylesheet">
+        <file name="static/style.css">
+          <module name="CSS Variables">
+            <variable name="--bg"/>
+            <variable name="--panel"/>
+            <variable name="--accent"/>
+            <variable name="--accent-soft"/>
+            <variable name="--text"/>
+            <variable name="--muted"/>
+          </module>
+          <module name="Layout Styles">
+            <style name="Body Layout" target="body"/>
+            <style name="Wrapper Container" target=".wrapper"/>
+            <style name="Screen Management" target=".screen"/>
+          </module>
+          <module name="Menu Screen Styles">
+            <style name="Map List" target=".map-list"/>
+            <style name="Map Items" target=".map-item"/>
+            <style name="Custom Scrollbar" target=".map-list::-webkit-scrollbar"/>
+            <style name="Play Button" target=".play-btn"/>
+          </module>
+          <module name="Game Screen Styles">
+            <style name="Top Bar" target=".top-bar"/>
+            <style name="Game Canvas" target="#game-canvas"/>
+            <style name="Bottom Bar" target=".bottom-bar"/>
+            <style name="Control Buttons" target="#restart-btn, #back-to-menu-btn"/>
+          </module>
+          <module name="Results Screen Styles">
+            <style name="Grade Display" target=".grade-letter"/>
+            <style name="Statistics Panel" target=".results-stats"/>
+            <style name="Result Buttons" target=".results-actions"/>
+          </module>
+        </file>
+      </component>
+
+      <!-- JavaScript Game Logic -->
+      <component name="JavaScript Game Logic" type="script">
+        <file name="static/main.js">
+          
+          <!-- Initialization & Setup -->
+          <module name="Initialization">
+            <function name="init()" type="async" description="Loads maps and displays menu on startup"/>
+            <function name="loadMaps()" type="async" description="Fetches available maps from API"/>
+            <function name="loadMap(mapId)" type="async" description="Fetches single map data from API"/>
+            <function name="renderMapList(maps)" description="Renders map list in menu"/>
+          </module>
+
+          <!-- Screen Management -->
+          <module name="Screen Management">
+            <function name="showMenu()" description="Displays menu screen"/>
+            <function name="showGame()" description="Displays game screen"/>
+            <function name="showResults()" description="Displays results screen"/>
+            <function name="stopGame()" description="Stops game and resets state"/>
+          </module>
+
+          <!-- Game State Management -->
+          <module name="Game State">
+            <variable name="mapData" type="object" description="Current map data"/>
+            <variable name="approachTime" type="number" description="Fruit fall duration"/>
+            <variable name="startTime" type="number" description="Game start timestamp"/>
+            <variable name="running" type="boolean" description="Game loop active flag"/>
+            <variable name="catcherX" type="number" description="Catcher horizontal position"/>
+            <variable name="score" type="number"/>
+            <variable name="combo" type="number"/>
+            <variable name="hits" type="number"/>
+            <variable name="misses" type="number"/>
+            <variable name="activeFruits" type="array" description="Currently falling fruits"/>
+            <variable name="nextObjectIndex" type="number" description="Next object to spawn"/>
+          </module>
+
+          <!-- Input Handling -->
+          <module name="Input System">
+            <function name="Key Event Listeners" description="Handles keyboard input (Arrow keys, A/D)"/>
+            <variable name="keys" type="object" description="Current key states (left, right)"/>
+          </module>
+
+          <!-- Game Loop -->
+          <module name="Game Loop">
+            <function name="loop(timestamp)" description="Main game loop using requestAnimationFrame">
+              <subfunction name="updateCatcher(dt)" description="Updates catcher position"/>
+              <subfunction name="spawnFruits(nowMs)" description="Spawns fruits based on map timing"/>
+              <subfunction name="updateFruits(nowMs)" description="Updates fruit positions and collision"/>
+              <subfunction name="isMapFinished(nowMs)" description="Checks if map is complete"/>
+            </function>
+          </module>
+
+          <!-- Game Mechanics -->
+          <module name="Game Mechanics">
+            <function name="startGame(map)" description="Initializes and starts game"/>
+            <function name="resetState()" description="Resets all game state variables"/>
+            <function name="updateCatcher(dt)" description="Moves catcher based on input"/>
+            <function name="spawnFruits(nowMs)" description="Creates fruit objects at spawn time"/>
+            <function name="updateFruits(nowMs)" description="Updates fruit positions and checks collisions"/>
+            <function name="onHit()" description="Handles successful fruit catch"/>
+            <function name="onMiss()" description="Handles missed fruit"/>
+          </module>
+
+          <!-- Rendering System -->
+          <module name="Rendering">
+            <function name="drawBackground()" description="Draws game background"/>
+            <function name="drawCatcher()" description="Draws catcher plate"/>
+            <function name="drawFruits(nowMs)" description="Draws all active fruits"/>
+            <function name="updateUI()" description="Updates score/combo/misses display"/>
+          </module>
+
+          <!-- Results System -->
+          <module name="Results System">
+            <function name="calculateGrade(accuracy)" description="Determines grade based on accuracy"/>
+            <function name="calculateAndDisplayResults()" description="Calculates and displays final results"/>
+            <variable name="Grade Thresholds" description="SS:100%, S:95%, A:90%, B:75%, C:60%, D:50%, F:&lt;50%"/>
+          </module>
+
+          <!-- Event Handlers -->
+          <module name="Event Handlers">
+            <handler name="startBtn.click" description="Starts selected map"/>
+            <handler name="restartBtn.click" description="Restarts current map"/>
+            <handler name="backToMenuBtn.click" description="Returns to menu"/>
+            <handler name="resultsRestartBtn.click" description="Restarts from results"/>
+            <handler name="resultsMenuBtn.click" description="Returns to menu from results"/>
+          </module>
+
+        </file>
+      </component>
+
+    </component>
+
+    <!-- Data Layer -->
+    <component name="Data Storage" type="data">
+      <directory name="maps/">
+        <file name="*.json" type="map-data" format="JSON">
+          <structure>
+            <field name="id" type="string" description="Unique map identifier"/>
+            <field name="title" type="string" description="Map display title"/>
+            <field name="artist" type="string" description="Song artist"/>
+            <field name="difficulty" type="string" description="Difficulty level"/>
+            <field name="audio" type="null" description="Audio file reference (currently unused)"/>
+            <field name="approachTime" type="number" description="Fruit fall duration in milliseconds"/>
+            <field name="objects" type="array" description="Array of game objects">
+              <object_structure>
+                <field name="t" type="number" description="Hit time in milliseconds"/>
+                <field name="x" type="number" description="Horizontal position (0.0-1.0)"/>
+                <field name="type" type="string" description="Object type (currently 'fruit')"/>
+              </object_structure>
+            </field>
+          </structure>
+        </file>
+      </directory>
+    </component>
+
+    <!-- System Architecture -->
+    <architecture>
+      <layer name="Presentation Layer">
+        <component ref="HTML Structure"/>
+        <component ref="CSS Styling"/>
+      </layer>
+      <layer name="Application Layer">
+        <component ref="JavaScript Game Logic"/>
+      </layer>
+      <layer name="Service Layer">
+        <component ref="Backend Server"/>
+      </layer>
+      <layer name="Data Layer">
+        <component ref="Data Storage"/>
+      </layer>
+    </architecture>
+
+    <!-- Data Flow -->
+    <data_flow>
+      <flow name="Map Loading">
+        <step number="1" description="User opens application"/>
+        <step number="2" description="Frontend requests /api/maps"/>
+        <step number="3" description="Backend reads maps directory"/>
+        <step number="4" description="Backend returns map metadata"/>
+        <step number="5" description="Frontend displays map list"/>
+      </flow>
+      <flow name="Game Start">
+        <step number="1" description="User selects map and clicks Play"/>
+        <step number="2" description="Frontend requests /api/map/&lt;id&gt;"/>
+        <step number="3" description="Backend reads map JSON file"/>
+        <step number="4" description="Backend returns map data"/>
+        <step number="5" description="Frontend initializes game with map data"/>
+        <step number="6" description="Game loop starts"/>
+      </flow>
+    </data_flow>
+
+  </application>
+</decomposition_structure>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catch Game (osu!catch-style)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Catch Game</h1>
+    
+    <!-- Menu Screen -->
+    <div id="menu-screen" class="screen">
+      <h2>Select a Map</h2>
+      <div id="map-list" class="map-list">
+        <div class="loading">Loading maps...</div>
+      </div>
+      <div class="menu-actions">
+        <button id="start-btn" class="play-btn" disabled>Play</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+      <div class="top-bar">
+        <div>Score: <span id="score">0</span></div>
+        <div>Combo: <span id="combo">0</span></div>
+        <div>Misses: <span id="misses">0</span></div>
+      </div>
+
+      <canvas id="game-canvas" width="480" height="640"></canvas>
+
+      <div class="bottom-bar">
+        <button id="back-to-menu-btn">Back to Menu</button>
+        <button id="restart-btn">Restart</button>
+        <span class="hint">
+          Controls: Left / Right arrows or A / D to move.
+        </span>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen hidden">
+      <h2 id="results-title">Results</h2>
+      <div class="results-content">
+        <div class="grade-display">
+          <span id="grade-letter" class="grade-letter">-</span>
+        </div>
+        <div class="results-stats">
+          <div class="stat-row">
+            <span class="stat-label">Fruits Caught:</span>
+            <span class="stat-value" id="results-hits">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Fruits Missed:</span>
+            <span class="stat-value" id="results-misses">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Accuracy:</span>
+            <span class="stat-value" id="results-accuracy">0.00%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Score:</span>
+            <span class="stat-value" id="results-score">0</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button id="results-restart-btn" class="play-btn">Play Again</button>
+          <button id="results-menu-btn" class="play-btn secondary">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fail Screen -->
+    <div id="fail-screen" class="screen hidden">
+      <h2>Failed</h2>
+      <div class="results-content">
+        <div class="grade-display">
+          <span class="grade-letter grade-f">F</span>
+        </div>
+        <div class="results-stats">
+          <div class="stat-row">
+            <span class="stat-label">Reason:</span>
+            <span class="stat-value">Too many misses (5)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Fruits Caught:</span>
+            <span class="stat-value" id="fail-hits">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Fruits Missed:</span>
+            <span class="stat-value" id="fail-misses">0</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button id="fail-restart-btn" class="play-btn">Retry Map</button>
+          <button id="fail-menu-btn" class="play-btn secondary">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/main.js" type="module"></script>
+</body>
+</html>
+
